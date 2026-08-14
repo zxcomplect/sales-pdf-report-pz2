@@ -1,0 +1,32 @@
+### Create sale
+POST http://localhost:8080/sales
+Content-Type: application/json
+
+{
+  "manager": "Іваненко Іван",
+  "product": "Ноутбук Lenovo",
+  "amount": 42000.50,
+  "date": "2026-09-12",
+  "region": "Київ"
+}
+
+### Get sales
+GET http://localhost:8080/sales
+
+### Get sales by region
+GET http://localhost:8080/sales?region=Київ
+
+### Get sales by period
+GET http://localhost:8080/sales?from=2026-09-01&to=2026-09-30
+
+### PDF by month
+GET http://localhost:8080/reports/sales.pdf?month=2026-09
+
+### PDF by custom period
+GET http://localhost:8080/reports/sales.pdf?from=2026-09-01&to=2026-09-30
+
+### Excel by month
+GET http://localhost:8080/reports/sales.xlsx?month=2026-09
+
+### Send PDF by email
+POST http://localhost:8080/reports/send?month=2026-09

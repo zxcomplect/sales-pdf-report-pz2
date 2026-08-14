@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: absence-report
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "creeiz2006@gmail.com"
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  absence:
+    spreadsheet-id: "1FnR3N9vPr2Vy_k7hEqjrxXpQ0WWZuGlQzsxW3Yl_Jbk"
+    range: "Лист1!A:Z"
+    credentials-path: classpath:google-credentials.json
+    recipient-emails:
+      - "creeiz2006@gmail.com"
+    subject: "Звіт про відсутність студентів"
+    cron: ${REPORT_CRON:0 0 8 * * MON-FRI}
+    html: true
+    run-on-start: true

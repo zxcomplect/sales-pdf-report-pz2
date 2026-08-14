@@ -1,0 +1,11 @@
+spring:
+  mail:
+    username: "creeiz2006@gmail.com"
+    password: "llbrjvjaacyuqvil"
+
+app:
+  report:
+    recipients:
+      - "recipient@example.com"
+    font-path: "C:/Windows/Fonts/arial.ttf"
+    preload-demo-data: true
