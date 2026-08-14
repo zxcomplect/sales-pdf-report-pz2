@@ -1,10 +1,11 @@
 spring:
   application:
-    name: absence-report
+    name: sales-pdf-report
+
   mail:
-    host: smtp.gmail.com
-    port: 587
-    username: "creeiz2006@gmail.com"
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: 8081
+    username: ${MAIL_USERNAME:}
     password: ${MAIL_PASSWORD:}
     properties:
       mail:
@@ -14,13 +15,9 @@ spring:
             enable: true
 
 app:
-  absence:
-    spreadsheet-id: "1FnR3N9vPr2Vy_k7hEqjrxXpQ0WWZuGlQzsxW3Yl_Jbk"
-    range: "Лист1!A:Z"
-    credentials-path: classpath:google-credentials.json
-    recipient-emails:
-      - "creeiz2006@gmail.com"
-    subject: "Звіт про відсутність студентів"
-    cron: ${REPORT_CRON:0 0 8 * * MON-FRI}
-    html: true
-    run-on-start: true
+  report:
+    recipients:
+      - ${REPORT_RECIPIENTS:creeiz2006@gmail.com}
+    monthly-cron: ${REPORT_MONTHLY_CRON:0 0 8 1 * *}
+    font-path: ${REPORT_FONT_PATH:}
+    preload-demo-data: true
