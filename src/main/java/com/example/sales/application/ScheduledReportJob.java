@@ -20,7 +20,7 @@ public class ScheduledReportJob {
         this.salesReportService = salesReportService;
     }
 
-    @Scheduled(cron = "${app.report.monthly-cron}")
+    @Scheduled(cron = "${app.report.monthly-cron:0 0 8 1 * *}")
     public void sendMonthlyReport() {
         YearMonth previousMonth = YearMonth.now().minusMonths(1);
         ReportPeriod period = ReportPeriod.ofMonth(previousMonth);
